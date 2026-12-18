@@ -40,3 +40,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .apply-window:popover-open { animation: rise 220ms var(--ease) both; }
 }
+
+.application-form [type=submit] { margin-top: 22px; }
+.confirmation { min-height: 100svh; display: grid; align-items: center; }
+.confirmation .wrap { max-width: 720px; }
+.confirmation .brand { width: fit-content; margin-bottom: 42px; }
+.confirmation p { margin: 18px 0 28px; max-width: 52ch; }
