@@ -1,0 +1,42 @@
+.application{background:#f4f8fe;color:var(--ink);padding:clamp(48px,7vw,100px) 0}
+.application-form{width:100%}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700;color:var(--ink)}
+.field-wide{grid-column:1/-1}
+.field input,.field select,.field textarea{width:100%;min-width:0;min-height:50px;border:1px solid #b9cbe1;border-radius:7px;background:#fff;color:var(--ink);padding:12px 14px;font:400 16px/1.4 DM,sans-serif}
+.field textarea{min-height:110px;resize:vertical}
+.field input[type=file]{padding:10px;font-size:14px}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,.apply-close:focus-visible,.apply-trigger:focus-visible,.application-form button:focus-visible{outline:3px solid #155bd4;outline-offset:3px}
+.form-note{font-size:14px;line-height:1.5;color:#50647e;margin:16px 0}
+.apply-trigger{cursor:pointer;font:inherit}
+.apply-window[popover]{position:fixed;inset:0;margin:auto;width:min(720px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:14px;padding:clamp(24px,4vw,40px);background:#fff;color:var(--ink);box-shadow:0 24px 80px #102b4c55}
+.apply-window::backdrop{background:rgba(7,23,43,.72)}
+.apply-close{position:absolute;right:18px;top:18px;display:grid;place-items:center;width:42px;height:42px;border:1px solid #d5dfed;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;font-size:24px;line-height:1}
+.apply-window h2{padding-right:45px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr;gap:16px}.field-wide{grid-column:auto}.apply-window[popover]{padding:24px 20px;max-height:calc(100dvh - 20px);width:calc(100% - 20px)}}
+
+.application-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+
+.application-layout > div > p { margin-top: 18px; max-width: 34ch; }
+.application-layout > .application-form {
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.application-form .btn, .apply-trigger { border: 0; cursor: pointer; font: inherit; font-weight: 680; }
+.field small { color: #50647e; font-weight: 500; }
+.apply-window h2 { font-size: clamp(26px, 4vw, 40px); }
+.apply-window[popover]:popover-open { overscroll-behavior: contain; }
+@media (max-width: 850px) {
+  .application-layout { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .apply-window:popover-open { animation: rise 220ms var(--ease) both; }
+}
