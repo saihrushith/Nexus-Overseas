@@ -133,6 +133,11 @@ summary i:before,summary i:after{content:"";width:100%;height:2px;background:var
 summary i:after{transform:rotate(90deg);transition:transform 220ms var(--ease)}
 details[open] i:after{transform:none}
 details p{padding:0 22px 22px 0;font-size:16px}
+.process-steps {
+  position: relative;
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--line);
+}
 #process details p{padding-left:45px}
 #about{background:#eff5fd}
 #about .split{grid-template-columns:1fr .88fr}
@@ -161,10 +166,9 @@ nav a:hover:after,.textlink:hover:after{transform:scaleX(1)}
 summary:hover{color:var(--blue)}
 }
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@keyframes scroll-reveal {
-  from { opacity: .25; transform: translate3d(0, 36px, 0); }
-  80% { opacity: .96; transform: translate3d(0, 3px, 0); }
-  to { opacity: 1; transform: none; }
+@keyframes process-progress {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
 }
 
 @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -178,14 +182,29 @@ details{interpolate-size:allow-keywords}
 details::details-content{overflow:clip;height:0;opacity:0;transition:height 250ms var(--ease),opacity 200ms,content-visibility 250ms allow-discrete}
 details[open]::details-content{height:auto;opacity:1}
 }
-@supports (animation-timeline:view()){
-header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:3px;background:var(--blue);transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
-.scroll-reveal {
-  animation: scroll-reveal linear both;
-  animation-timeline: view(block);
-  animation-range: entry 0% cover 32%;
+.scroll-reveal.is-pending:not(:focus-within) {
+  opacity: 0;
+  translate: 0 1.75rem;
 }
-.scroll-reveal:focus-within { animation: none; }
+.scroll-reveal.is-entering:not(:focus-within) {
+  transition: opacity 500ms var(--ease), translate 500ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+@supports (animation-timeline:scroll()){
+.process-steps::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -2px;
+  width: 2px;
+  background: var(--blue);
+  transform-origin: top;
+  animation: process-progress linear both;
+  animation-timeline: view(block);
+  animation-range: entry 0% cover 65%;
+}
+header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:3px;background:var(--blue);transform-origin:left;animation:progress linear both;animation-timeline:scroll(root)}
+
 }
 }
 @media(max-width:1100px){
