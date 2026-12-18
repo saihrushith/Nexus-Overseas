@@ -145,6 +145,7 @@ p+p{margin-top:16px}
 #contact .label,#contact .actions{justify-content:center}
 #contact .label:before{display:none}
 #contact p{margin-top:20px}
+.contact-email { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 footer{padding:22px 0}
 footer small{color:#526784}
 :focus-visible,.chooser label:has(:focus-visible){outline:3px solid #a56700;outline-offset:4px}
